@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arcabox | Website under construction</title>
+  <meta name="description" content="Arcabox. Our full website is on its way.">
+  <meta name="theme-color" content="#F5F5F2">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --stone: #F5F5F2;   /* page background (from the logo board) */
+      --ink: #1A1A1A;     /* the black in "arca" */
+      --cobalt: #0047AB;  /* the blue in "box" */
+      --muted: #5C5C58;   /* softer ink for supporting text */
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--stone); }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--ink);
+      text-align: center;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+    }
+    .logo {
+      width: min(520px, 82vw);
+      height: auto;
+      display: block;
+      margin-bottom: clamp(40px, 7vh, 72px);
+    }
+    h1 {
+      font-size: clamp(26px, 4.2vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin: 0 0 16px;
+    }
+    .lead {
+      font-size: clamp(16px, 2vw, 19px);
+      font-weight: 500;
+      color: var(--muted);
+      margin: 0 0 32px;
+    }
+    .contact {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--muted);
+      margin: 0;
+    }
+    .contact a {
+      color: var(--cobalt);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.15s ease;
+      display: inline-block;
+      white-space: nowrap;
+    }
+    .contact a:hover, .contact a:focus-visible { border-bottom-color: var(--cobalt); outline: none; }
+    footer {
+      padding: 24px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="logo" src="logo.svg" alt="Arcabox" width="356" height="76">
+    <h1>Website under construction</h1>
+    <p class="lead">Our full website is on its way.</p>
+    <p class="contact">Get in touch: <a href="mailto:josh.girle-bennett@arcabox.com.au">josh.girle-bennett@arcabox.com.au</a></p>
+  </main>
+  <footer>&copy; 2026 Arcabox &middot; Australia</footer>
+</body>
+</html>
