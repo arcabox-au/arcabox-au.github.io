@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Arcabox | Website under construction</title>
-  <meta name="description" content="Arcabox. Our full website is on its way.">
+  <title>Arcabox | Salesforce-native case management for the Australian community sector</title>
+  <meta name="description" content="Arcabox offers Salesforce-native case management solutions for Australian not-for-profits specialising in domestic and family violence and Men's Behaviour Change programs.">
   <meta name="theme-color" content="#F5F5F2">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,78 +13,154 @@
   <style>
     :root {
       --stone: #F5F5F2;   /* page background (from the logo board) */
+      --card: #FFFFFF;    /* raised surfaces */
+      --line: #E4E4DF;    /* hairlines and card borders */
       --ink: #1A1A1A;     /* the black in "arca" */
       --cobalt: #0047AB;  /* the blue in "box" */
+      --cobalt-soft: #E8EEF8;
       --muted: #5C5C58;   /* softer ink for supporting text */
     }
     * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; background: var(--stone); }
+    html { background: var(--stone); }
     body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      margin: 0;
       font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
       color: var(--ink);
-      text-align: center;
+      background: var(--stone);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-    main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 48px 24px;
+    a { color: var(--cobalt); }
+    a:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 4px; }
+    .skip {
+      position: absolute; left: 16px; top: -60px;
+      background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 8px;
+      font-weight: 700; text-decoration: none;
     }
-    .logo {
-      width: min(520px, 82vw);
-      height: auto;
-      display: block;
-      margin-bottom: clamp(40px, 7vh, 72px);
+    .skip:focus { top: 16px; }
+    .wrap { width: min(1040px, 100% - 48px); margin-inline: auto; }
+
+    header { padding: 32px 0 0; }
+    header img { display: block; width: 168px; height: auto; }
+
+    .hero { padding: clamp(56px, 10vh, 104px) 0 clamp(48px, 8vh, 80px); text-align: center; }
+    .status {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--cobalt-soft); color: var(--cobalt);
+      font-size: 14px; font-weight: 700;
+      padding: 8px 16px; border-radius: 999px; margin: 0 0 28px;
+    }
+    .status::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--cobalt);
     }
     h1 {
-      font-size: clamp(26px, 4.2vw, 40px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      margin: 0 0 16px;
+      font-size: clamp(32px, 5.2vw, 56px);
+      font-weight: 800; letter-spacing: -0.025em; line-height: 1.1;
+      margin: 0 auto 20px; max-width: 16ch;
     }
+    h1 span { color: var(--cobalt); }
     .lead {
-      font-size: clamp(16px, 2vw, 19px);
-      font-weight: 500;
-      color: var(--muted);
-      margin: 0 0 32px;
+      font-size: clamp(17px, 2vw, 20px); font-weight: 500; color: var(--muted);
+      margin: 0 auto; max-width: 56ch;
     }
+
+    section { padding: clamp(40px, 7vh, 72px) 0; }
+    h2 {
+      font-size: clamp(24px, 3vw, 32px); font-weight: 800; letter-spacing: -0.02em;
+      line-height: 1.2; margin: 0 0 32px; text-align: center;
+    }
+    .grid {
+      display: grid; gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      list-style: none; margin: 0; padding: 0;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 28px 24px;
+    }
+    .icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--cobalt-soft); color: var(--cobalt);
+      display: grid; place-items: center; margin-bottom: 18px;
+    }
+    .icon svg { width: 22px; height: 22px; }
+    .card h3 { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 8px; }
+    .card p { font-size: 15.5px; font-weight: 500; color: var(--muted); margin: 0; }
+
     .contact {
-      font-size: 16px;
-      font-weight: 500;
-      color: var(--muted);
-      margin: 0;
+      text-align: center; background: var(--card); border: 1px solid var(--line);
+      border-radius: 20px; padding: clamp(36px, 6vw, 56px) 24px;
     }
-    .contact a {
-      color: var(--cobalt);
-      font-weight: 700;
-      text-decoration: none;
-      border-bottom: 2px solid transparent;
-      transition: border-color 0.15s ease;
-      display: inline-block;
-      white-space: nowrap;
+    .contact h2 { margin-bottom: 12px; }
+    .contact p { color: var(--muted); font-weight: 500; margin: 0 0 24px; }
+    .button {
+      display: inline-block; background: var(--cobalt); color: #fff;
+      font-weight: 700; font-size: 16px; text-decoration: none;
+      padding: 14px 24px; border-radius: 999px;
+      transition: background-color 0.15s ease;
+      overflow-wrap: anywhere;
     }
-    .contact a:hover, .contact a:focus-visible { border-bottom-color: var(--cobalt); outline: none; }
+    .button:hover { background: #003A8C; }
+
     footer {
-      padding: 24px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--muted);
+      padding: 40px 0 48px; text-align: center;
+      font-size: 14px; font-weight: 500; color: var(--muted);
     }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
 <body>
-  <main>
-    <img class="logo" src="logo.svg" alt="Arcabox" width="356" height="76">
-    <h1>Website under construction</h1>
-    <p class="lead">Our full website is on its way.</p>
-    <p class="contact">Get in touch: <a href="mailto:josh.girle-bennett@arcabox.com.au">josh.girle-bennett@arcabox.com.au</a></p>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="wrap">
+    <img src="logo.svg" alt="Arcabox" width="356" height="76">
+  </header>
+
+  <main id="main">
+    <div class="hero wrap">
+      <p class="status">In development. Launching on Salesforce in 2027.</p>
+      <h1>Case management for the <span>Australian community sector</span></h1>
+      <p class="lead">Arcabox offers Salesforce-native case management solutions for not-for-profits specialising in domestic and family violence and the Men's Behaviour Change program.</p>
+    </div>
+
+    <section class="wrap" aria-labelledby="building">
+      <h2 id="building">What we're building</h2>
+      <ul class="grid">
+        <li class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-8A5.5 5.5 0 0 1 17 8.5a4.5 4.5 0 0 1 .5 9H7z"/></svg>
+          </div>
+          <h3>Built 100% on Salesforce</h3>
+          <p>Built to operate within all Salesforce orgs.</p>
+        </li>
+        <li class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/></svg>
+          </div>
+          <h3>Designed in Australia</h3>
+          <p>Bespoke solutions shaped by people who work across different community sectors.</p>
+        </li>
+        <li class="card">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/></svg>
+          </div>
+          <h3>Made for not-for-profits</h3>
+          <p>Built specifically for Australian not-for-profits in the DFV and MBC sectors.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="wrap" aria-labelledby="contact">
+      <div class="contact">
+        <h2 id="contact">Get in touch</h2>
+        <p>We'd love to hear from organisations interested in Arcabox.</p>
+        <a class="button" href="mailto:josh.girle-bennett@arcabox.com.au">josh.girle-bennett@arcabox.com.au</a>
+      </div>
+    </section>
   </main>
-  <footer>&copy; 2026 Arcabox &middot; Australia</footer>
+
+  <footer class="wrap">
+    Arcabox &middot; ABN 82 772 073 434 &middot; Orange, NSW, Australia &middot; &copy; 2026
+  </footer>
 </body>
 </html>
